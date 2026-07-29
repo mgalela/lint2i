@@ -30,6 +30,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -122,8 +123,10 @@ def lint_go(paths, meta):
     if not shutil.which("golangci-lint"):
         meta["errors"].append("golangci-lint tidak terpasang. Instal: go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@latest")
         return []
-    ver = run(["golangci-lint", "version"]).stdout + run(["golangci-lint", "version"]).stderr
-    is_v2 = "version 2" in ver or "version v2" in ver
+    r = run(["golangci-lint", "version"])
+    ver = r.stdout + r.stderr
+    m = re.search(r"v?(\d+)\.\d+", ver)
+    is_v2 = bool(m and int(m.group(1)) >= 2)
     if is_v2:
         cmd = ["golangci-lint", "run", "--output.json.path", "stdout", "./..."]
     else:
@@ -153,7 +156,33 @@ def lint_go(paths, meta):
     return out
 
 
+_ESLINT_CONFIGS = [
+    "eslint.config.js", "eslint.config.mjs", "eslint.config.cjs",
+    "eslint.config.ts", "eslint.config.cts", "eslint.config.mts",
+    ".eslintrc.js", ".eslintrc.cjs", ".eslintrc.yaml", ".eslintrc.yml",
+    ".eslintrc.json", ".eslintrc",
+]
+
+
+def _find_eslint_config(paths: list[str]) -> bool:
+    roots = {(Path(p) if Path(p).is_dir() else Path(p).parent) for p in paths}
+    for root in roots:
+        if any((root / c).exists() for c in _ESLINT_CONFIGS):
+            return True
+        pkg = root / "package.json"
+        if pkg.exists():
+            try:
+                if "eslintConfig" in json.loads(pkg.read_text()):
+                    return True
+            except Exception:
+                pass
+    return False
+
+
 def lint_eslint(paths, meta):
+    if not _find_eslint_config(paths):
+        meta["errors"].append("ESLint dilewati: tidak ada config ESLint di project (eslint.config.js / .eslintrc.*)")
+        return []
     runner = ["npx", "--no-install", "eslint"] if shutil.which("npx") else None
     if runner is None and shutil.which("eslint"):
         runner = ["eslint"]
