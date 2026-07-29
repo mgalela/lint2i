@@ -15,7 +15,7 @@ const showHelp = args.includes("--help") || args.includes("-h");
 const skillDirIdx = args.indexOf("--skill-dir");
 const skillDir = skillDirIdx !== -1 ? args[skillDirIdx + 1] : DEFAULT_SKILL_DIR;
 
-if (!skillDirIdx !== -1 && skillDirIdx !== -1 && !args[skillDirIdx + 1]) {
+if (skillDirIdx !== -1 && !args[skillDirIdx + 1]) {
   console.error("ERROR: --skill-dir butuh nilai path.");
   process.exit(1);
 }
@@ -92,16 +92,30 @@ const cwd = process.cwd();
 const configSrc = path.join(PKG_DIR, "linter-configs");
 console.log(`Menyiapkan linter config di ${cwd}...\n`);
 
-copyFile(
-  path.join(configSrc, "eslint.config.mjs"),
-  path.join(cwd, "eslint.config.mjs"),
-  "eslint.config.mjs"
-);
-copyFile(
-  path.join(configSrc, ".prettierrc.json"),
-  path.join(cwd, ".prettierrc.json"),
-  ".prettierrc.json"
-);
+// ESLint: cek semua nama config yang dikenal ESLint v9
+const ESLINT_CONFIGS = [
+  "eslint.config.js", "eslint.config.mjs", "eslint.config.cjs",
+  "eslint.config.ts", ".eslintrc.js", ".eslintrc.cjs", ".eslintrc.json", ".eslintrc.yml", ".eslintrc.yaml",
+];
+const existingEslint = ESLINT_CONFIGS.find(f => fs.existsSync(path.join(cwd, f)));
+if (existingEslint && !force) {
+  console.log(`  skip  eslint.config.mjs (project sudah punya ${existingEslint}; pakai --force untuk tetap salin)`);
+} else {
+  copyFile(path.join(configSrc, "eslint.config.mjs"), path.join(cwd, "eslint.config.mjs"), "eslint.config.mjs");
+}
+
+// Prettier: cek semua nama config yang dikenal Prettier
+const PRETTIER_CONFIGS = [
+  ".prettierrc", ".prettierrc.json", ".prettierrc.json5", ".prettierrc.yaml",
+  ".prettierrc.yml", ".prettierrc.js", ".prettierrc.mjs", ".prettierrc.cjs",
+  "prettier.config.js", "prettier.config.mjs", "prettier.config.cjs",
+];
+const existingPrettier = PRETTIER_CONFIGS.find(f => fs.existsSync(path.join(cwd, f)));
+if (existingPrettier && !force) {
+  console.log(`  skip  .prettierrc.json (project sudah punya ${existingPrettier}; pakai --force untuk tetap salin)`);
+} else {
+  copyFile(path.join(configSrc, ".prettierrc.json"), path.join(cwd, ".prettierrc.json"), ".prettierrc.json");
+}
 
 // Merge package.json scripts + devDependencies
 const pkgJsonPath = path.join(cwd, "package.json");
