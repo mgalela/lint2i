@@ -12,6 +12,7 @@
     "references/",
     "linter-configs/",
     "SKILL.md",
+    "AGENTS.md",
     "LINTER-README.md"
   ],
   "engines": {

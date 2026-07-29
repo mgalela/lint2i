@@ -36,23 +36,45 @@ Lihat [`references/language-tools.md`](references/language-tools.md) untuk detai
 
 ## Memasang skill
 
+**Claude Code — global:**
 ```bash
 npx lint2i
+npx github:mgalela/lint2i           # langsung dari GitHub (tanpa publish npm)
+npx github:mgalela/lint2i#v1.0.0   # tag tertentu
 ```
 
-Install ke `~/.claude/skills/lint2i/` secara otomatis. Opsi tersedia:
-
+**Claude Code — project-local:**
 ```bash
-npx lint2i --setup-linter   # juga salin ESLint + Prettier config ke project saat ini
-npx lint2i --skill-dir <path>  # override direktori instalasi
-npx lint2i --force           # timpa file yang sudah ada
+npx lint2i --local
+```
+
+**OpenCode / Codex / Gemini CLI:**
+```bash
+npx lint2i --for opencode     # global: ~/.config/opencode/AGENTS.md
+npx lint2i --for codex        # global: ~/.codex/instructions.md
+npx lint2i --for gemini       # global: ~/.gemini/GEMINI.md
+
+npx lint2i --local --for opencode   # project: ./AGENTS.md
+npx lint2i --local --for gemini     # project: ./GEMINI.md
+```
+
+**Semua tool sekaligus:**
+```bash
+npx lint2i --for all           # global, semua tool terdeteksi
+npx lint2i --local --for all   # project-local, semua tool
+```
+
+**Update instalasi yang sudah ada:**
+```bash
+npx lint2i --update
+npx lint2i --for all --update
+```
+
+**Opsi lain:**
+```bash
+npx lint2i --setup-linter      # salin ESLint + Prettier config ke project saat ini
+npx lint2i --skill-dir <path>  # override direktori Claude skill
 npx lint2i --help
-```
-
-Atau install manual:
-
-```bash
-cp -r . ~/.claude/skills/lint2i/
 ```
 
 ## Isi repo
