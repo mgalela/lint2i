@@ -32,11 +32,24 @@ Claude akan otomatis:
 | Ruby | RuboCop |
 | Shell | ShellCheck |
 
-Lihat [`language-tools.md`](language-tools.md) untuk detail deteksi, perintah, dan cara menambah bahasa baru.
+Lihat [`references/language-tools.md`](references/language-tools.md) untuk detail deteksi, perintah, dan cara menambah bahasa baru.
 
 ## Memasang skill
 
-Salin folder ini ke `~/.claude/skills/lint2i/` atau tambahkan path-nya ke konfigurasi Claude Code.
+```bash
+npx lint2i
+```
+
+Install ke `~/.claude/skills/lint2i/` secara otomatis. Opsi tersedia:
+
+```bash
+npx lint2i --setup-linter   # juga salin ESLint + Prettier config ke project saat ini
+npx lint2i --skill-dir <path>  # override direktori instalasi
+npx lint2i --force           # timpa file yang sudah ada
+npx lint2i --help
+```
+
+Atau install manual:
 
 ```bash
 cp -r . ~/.claude/skills/lint2i/
@@ -45,17 +58,24 @@ cp -r . ~/.claude/skills/lint2i/
 ## Isi repo
 
 ```
-SKILL.md                  # Runbook skill (Claude membaca ini saat dijalankan)
-detect_and_lint.py        # Deteksi bahasa, jalankan linter, normalize ke JSON
-write_issues.py           # Group temuan → tulis file issue + INDEX.md
-create_github_issues.py   # (Opsional) buat GitHub issue via gh-axi
-issue-template.md         # Template tiap file LI-*.md
-index-template.md         # Template INDEX.md
-language-tools.md         # Matriks bahasa → linter → perintah
-eslint.config.mjs         # ESLint flat config (medium profile) untuk TypeScript
-.prettierrc.json          # Prettier config
-package.linter-snippet.json  # Scripts snippet untuk package.json
-LINTER-README.md          # Panduan setup ESLint+Prettier untuk proyek TypeScript
+SKILL.md                        # Claude skill definition
+LINTER-README.md                # Panduan setup ESLint+Prettier untuk proyek TypeScript
+package.json                    # npm package (npx lint2i)
+bin/
+└── lint2i.js                   # npx entry point
+scripts/
+├── detect_and_lint.py          # Deteksi bahasa, jalankan linter, normalize ke JSON
+├── write_issues.py             # Group temuan → tulis file issue + INDEX.md
+└── create_github_issues.py     # (Opsional) buat GitHub issue via gh-axi
+assets/
+├── issue-template.md           # Template tiap file LI-*.md
+└── index-template.md           # Template INDEX.md
+references/
+└── language-tools.md           # Matriks bahasa → linter → perintah
+linter-configs/
+├── eslint.config.mjs           # ESLint flat config (medium profile) untuk TypeScript
+├── .prettierrc.json            # Prettier config
+└── package.snippet.json        # Scripts + devDependencies untuk package.json
 ```
 
 ## Setup TypeScript (ESLint + Prettier)

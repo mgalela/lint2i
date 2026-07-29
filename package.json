@@ -1,0 +1,22 @@
+{
+  "name": "lint2i",
+  "version": "1.0.0",
+  "description": "Install lint-to-issues Claude Code skill — linter output → structured issues",
+  "bin": {
+    "lint2i": "bin/lint2i.js"
+  },
+  "files": [
+    "bin/",
+    "scripts/",
+    "assets/",
+    "references/",
+    "linter-configs/",
+    "SKILL.md",
+    "LINTER-README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["claude-code", "lint", "eslint", "linter", "issues"],
+  "license": "MIT"
+}

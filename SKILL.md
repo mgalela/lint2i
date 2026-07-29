@@ -27,7 +27,10 @@ Alur besarnya: **deteksi bahasa → pilih & jalankan linter → normalisasi temu
 → kelompokkan jadi issue → tulis berkas (+ opsi GitHub)**.
 
 Semua skrip ada di `scripts/`, template di `assets/`, dan matriks pemilihan
-tool di `references/language-tools.md`. Jalankan skrip dari root repo target.
+tool di `references/language-tools.md` — kesemuanya relatif terhadap direktori
+instalasi skill (`$HOME/.claude/skills/lint2i` secara default, disebut
+`$SKILL_DIR` dalam perintah-perintah di bawah). Jalankan skrip dari root repo
+target.
 
 ## Langkah 0 — Tentukan opsi (tanyakan hanya bila ambigu)
 
@@ -59,7 +62,8 @@ yang cocok, **memakai config yang sudah ada di repo bila ada**, menjalankan tiap
 linter dengan output JSON, lalu menormalkannya ke satu skema.
 
 ```bash
-python scripts/detect_and_lint.py --paths . --out /tmp/findings.json
+SKILL_DIR="${LINT2I_HOME:-$HOME/.claude/skills/lint2i}"
+python "$SKILL_DIR/scripts/detect_and_lint.py" --paths . --out /tmp/findings.json
 ```
 
 - Multi-bahasa didukung: semua linter yang cocok dijalankan dan digabung.
@@ -70,7 +74,7 @@ Setelah jalan, **periksa `meta.errors`** di `/tmp/findings.json`. Bila ada tool
 yang belum terpasang, sampaikan ke user beserta perintah instalasinya (ada di
 pesan error) — jangan diam-diam melewatinya.
 
-Jika bahasa/linter belum didukung skrip, buka `references/language-tools.md`,
+Jika bahasa/linter belum didukung skrip, buka `$SKILL_DIR/references/language-tools.md`,
 jalankan linter yang sesuai secara manual dengan output JSON, lalu petakan
 hasilnya ke skema temuan (didokumentasikan di header `detect_and_lint.py`) agar
 langkah berikutnya tetap bisa dipakai.
@@ -78,13 +82,14 @@ langkah berikutnya tetap bisa dipakai.
 ## Langkah 2 — Tulis berkas issue
 
 ```bash
-python scripts/write_issues.py \
+SKILL_DIR="${LINT2I_HOME:-$HOME/.claude/skills/lint2i}"
+python "$SKILL_DIR/scripts/write_issues.py" \
   --findings /tmp/findings.json \
   --target docs/issues \
   --group-by rule \
   --min-severity warning \
-  --template assets/issue-template.md \
-  --index-template assets/index-template.md \
+  --template "$SKILL_DIR/assets/issue-template.md" \
+  --index-template "$SKILL_DIR/assets/index-template.md" \
   --manifest /tmp/issue-manifest.json
 ```
 
@@ -108,7 +113,8 @@ create ...`, aman (tidak membuat apa pun). Alur yang dianjurkan:
 
 ```bash
 # 1) cetak perintahnya lebih dulu (pratinjau)
-python scripts/create_github_issues.py --manifest /tmp/issue-manifest.json --label lint
+SKILL_DIR="${LINT2I_HOME:-$HOME/.claude/skills/lint2i}"
+python "$SKILL_DIR/scripts/create_github_issues.py" --manifest /tmp/issue-manifest.json --label lint
 ```
 
 Lalu **dedupe remote secara agen** sebelum membuat: jalankan `npx -y gh-axi
@@ -120,7 +126,8 @@ frontmatter berkas (`github_issue`, `status: reported`).
 Untuk otomatisasi penuh (menjalankan + writeback URL best-effort):
 
 ```bash
-python scripts/create_github_issues.py --manifest /tmp/issue-manifest.json \
+SKILL_DIR="${LINT2I_HOME:-$HOME/.claude/skills/lint2i}"
+python "$SKILL_DIR/scripts/create_github_issues.py" --manifest /tmp/issue-manifest.json \
   --execute --label lint --repo owner/name
 ```
 
