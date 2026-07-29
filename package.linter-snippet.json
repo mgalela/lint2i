@@ -1,0 +1,23 @@
+{
+  "_comment": "Gabungkan blok 'scripts' dan 'devDependencies' ini ke package.json Anda. Versi memakai caret (^) — jalankan perintah instal di README untuk mengambil versi terbaru.",
+  "scripts": {
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "check": "npm run lint && npm run format:check"
+  },
+  "devDependencies": {
+    "eslint": "^9.30.0",
+    "typescript": "^5.8.0",
+    "typescript-eslint": "^8.35.0",
+    "@eslint/js": "^9.30.0",
+    "eslint-plugin-boundaries": "^6.0.2",
+    "eslint-plugin-sonarjs": "^3.0.0",
+    "eslint-plugin-security": "^3.0.1",
+    "eslint-plugin-unicorn": "^60.0.0",
+    "eslint-plugin-import-x": "^4.16.0",
+    "eslint-config-prettier": "^10.1.0",
+    "prettier": "^3.6.0"
+  }
+}
