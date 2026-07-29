@@ -80,7 +80,7 @@ def collect(args):
         data = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
         return [(Path(m["path"]), m["title"], m.get("labels", [])) for m in data]
     items = []
-    for p in sorted(Path(args.dir).glob("IS-*.md")):
+    for p in sorted(Path(args.dir).glob("LI-*.md")):
         fm, _ = split_frontmatter(p.read_text(encoding="utf-8"))
         labels = [x.strip().strip('"') for x in fm.get("labels", "").strip("[]").split(",") if x.strip()]
         items.append((p, fm.get("title", p.stem), labels))

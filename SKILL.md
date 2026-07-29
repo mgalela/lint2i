@@ -6,7 +6,7 @@ description: >-
   tool & config yang tepat — golangci-lint (Go), ESLint (TypeScript/JavaScript),
   Ruff (Python), Clippy (Rust), RuboCop (Ruby), ShellCheck (shell) — menormalkan
   & mengelompokkan hasilnya, lalu menulisnya ke target directory (default
-  docs/issues/, format IS-YYYYMMDD-NNN-nama) beserta INDEX ringkasan, dengan opsi
+  docs/issues/, format LI-YYYYMMDD-NNN-nama) beserta INDEX ringkasan, dengan opsi
   membuat GitHub issue lewat gh-axi. Gunakan skill ini setiap kali user ingin
   menjalankan linter atau static analysis, mengaudit atau mengecek kualitas kode
   sebuah repo, mengubah temuan lint menjadi issue/tiket/laporan/backlog
@@ -45,8 +45,8 @@ Kalau user menyebut kebutuhan spesifik (mis. "pisahkan per file", "termasuk
 info", "langsung ke GitHub"), pakai itu. Jangan bertanya berlebihan untuk hal
 yang defaultnya sudah masuk akal.
 
-**Format nama berkas:** `IS-<YYYYMMDD>-<NNN>-<slug>.md`.
-Contoh: `IS-20260729-001-no-floating-promises.md`. `NNN` adalah counter 3 digit
+**Format nama berkas:** `LI-<YYYYMMDD>-<NNN>-<slug>.md`.
+Contoh: `LI-20260729-001-no-floating-promises.md`. `NNN` adalah counter 3 digit
 yang lanjut dari nomor tertinggi yang sudah ada di target dir (monotonic, tak
 dipakai ulang). Catatan: user menulis pola tanggal `YYYYMMHH` — ini diperlakukan
 sebagai `YYYYMMDD` (tahun-bulan-tanggal). Bila user memang ingin format lain,
@@ -89,7 +89,7 @@ python scripts/write_issues.py \
 ```
 
 Ini menghasilkan:
-- satu berkas `IS-...md` per grup (dari `assets/issue-template.md`),
+- satu berkas `LI-...md` per grup (dari `assets/issue-template.md`),
 - `INDEX.md` berisi tabel ringkasan semua issue,
 - `/tmp/issue-manifest.json` (dipakai langkah GitHub).
 

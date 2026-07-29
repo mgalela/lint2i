@@ -3,7 +3,7 @@
 write_issues.py — ubah temuan ternormalisasi (dari detect_and_lint.py) menjadi
 berkas issue terstruktur di target directory, dengan penomoran berurutan.
 
-Nama berkas: IS-<YYYYMMDD>-<NNN>-<slug>.md
+Nama berkas: LI-<YYYYMMDD>-<NNN>-<slug>.md
   - NNN: counter 3 digit, lanjut dari nomor tertinggi yang sudah ada di target
     (monotonic; tidak pernah dipakai ulang). Lihat --counter-scope.
   - slug: dari rule/berkas, huruf kecil, non-alnum -> '-'.
@@ -29,7 +29,7 @@ from pathlib import Path
 
 SEV_RANK = {"info": 0, "warning": 1, "error": 2}
 SEV_EMOJI = {"error": "🔴", "warning": "🟡", "info": "🔵"}
-COUNTER_RE = re.compile(r"IS-\d{8}-(\d{3})-")
+COUNTER_RE = re.compile(r"LI-\d{8}-(\d{3})-")
 
 
 def slugify(text: str, maxlen: int = 40) -> str:
@@ -160,7 +160,7 @@ def main():
         title = build_title(args.group_by, key, items)
 
         slug_src = rule if args.group_by == "rule" else (key if args.group_by == "file" else f"{tool}-lint")
-        issue_id = f"IS-{date}-{counter:03d}"
+        issue_id = f"LI-{date}-{counter:03d}"
         slug = slugify(slug_src)
         fname = f"{issue_id}-{slug}.md"
 
@@ -221,7 +221,7 @@ def main():
     if args.manifest:
         Path(args.manifest).write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    print(f"Membuat {len(manifest)} issue di {target}/ (IS-{date}-{manifest[0]['id'].split('-')[-1]} .. {manifest[-1]['id']})")
+    print(f"Membuat {len(manifest)} issue di {target}/ (LI-{date}-{manifest[0]['id'].split('-')[-1]} .. {manifest[-1]['id']})")
     for m in manifest:
         print(f"  {m['id']}  {SEV_EMOJI.get(m['severity'],'')} {m['severity']:7} {m['tool']:14} {m['rule']}  ({m['count']})")
 
