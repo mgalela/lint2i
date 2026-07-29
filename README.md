@@ -38,43 +38,42 @@ Lihat [`references/language-tools.md`](references/language-tools.md) untuk detai
 
 **Claude Code — global:**
 ```bash
-npx lint2i
-npx github:mgalela/lint2i           # langsung dari GitHub (tanpa publish npm)
-npx github:mgalela/lint2i#v1.0.0   # tag tertentu
+npx github:mgalela/lint2i
+npx github:mgalela/lint2i#v1.0.0   # versi tertentu
 ```
 
 **Claude Code — project-local:**
 ```bash
-npx lint2i --local
+npx github:mgalela/lint2i --local
 ```
 
 **OpenCode / Codex / Gemini CLI:**
 ```bash
-npx lint2i --for opencode     # global: ~/.config/opencode/AGENTS.md
-npx lint2i --for codex        # global: ~/.codex/instructions.md
-npx lint2i --for gemini       # global: ~/.gemini/GEMINI.md
+npx github:mgalela/lint2i --for opencode     # global: ~/.config/opencode/AGENTS.md
+npx github:mgalela/lint2i --for codex        # global: ~/.codex/instructions.md
+npx github:mgalela/lint2i --for gemini       # global: ~/.gemini/GEMINI.md
 
-npx lint2i --local --for opencode   # project: ./AGENTS.md
-npx lint2i --local --for gemini     # project: ./GEMINI.md
+npx github:mgalela/lint2i --local --for opencode   # project: ./AGENTS.md
+npx github:mgalela/lint2i --local --for gemini     # project: ./GEMINI.md
 ```
 
 **Semua tool sekaligus:**
 ```bash
-npx lint2i --for all           # global, semua tool terdeteksi
-npx lint2i --local --for all   # project-local, semua tool
+npx github:mgalela/lint2i --for all           # global, semua tool terdeteksi
+npx github:mgalela/lint2i --local --for all   # project-local, semua tool
 ```
 
 **Update instalasi yang sudah ada:**
 ```bash
-npx lint2i --update
-npx lint2i --for all --update
+npx github:mgalela/lint2i --update
+npx github:mgalela/lint2i --for all --update
 ```
 
 **Opsi lain:**
 ```bash
-npx lint2i --setup-linter      # salin ESLint + Prettier config ke project saat ini
-npx lint2i --skill-dir <path>  # override direktori Claude skill
-npx lint2i --help
+npx github:mgalela/lint2i --setup-linter      # salin ESLint + Prettier config ke project saat ini
+npx github:mgalela/lint2i --skill-dir <path>  # override direktori Claude skill
+npx github:mgalela/lint2i --help
 ```
 
 ## Isi repo
@@ -82,7 +81,7 @@ npx lint2i --help
 ```
 SKILL.md                        # Claude skill definition
 LINTER-README.md                # Panduan setup ESLint+Prettier untuk proyek TypeScript
-package.json                    # npm package (npx lint2i)
+package.json                    # npm package (npx github:mgalela/lint2i)
 bin/
 └── lint2i.js                   # npx entry point
 scripts/
